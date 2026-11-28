@@ -7,9 +7,22 @@ The goal is to improve this site step by step with Claude and make it more AI-us
 
 ## Roles
 
-- **Lukas** owns content, design decisions, and Git workflows (branches, commits, pushes). Frontend background (2012–2018), fine-tunes CSS himself.
+- **Lukas** owns content and design decisions. Frontend background (2012–2018), fine-tunes CSS himself.
 - **Claude** does the engineering: build tooling, refactors, SEO/structured data, accessibility, AI-readiness.
-- Ask before committing or pushing unless Lukas says to.
+
+## Workflow
+
+One developer (Lukas), working mainly with Claude Code. Every push to `master` goes live immediately (GitHub Pages serves the committed `docs/`).
+
+- **Small updates** (a specific, explicitly requested single change: a workshop date or location on `/handpan/`, a typo, a link, swapping an image, small code fixes): after a successful `npm run build`, commit source + regenerated `docs/` and push straight to `master` — no extra confirmation needed. This approval is standing for small updates.
+  - Exception: if the touched file already holds other uncommitted, unfinished work, don't commit/push separately — leave it local, say so, and let it ride along with the next commit of that work.
+- **New or rewritten pages and sections** (even if it's "just content"), and anything where Claude writes or drafts text itself: show it locally in the dev server first, push only after Lukas explicitly approves.
+- **Larger changes** (new features, layout/structure changes): once Lukas has looked at the result locally (dev server) and approved it, commit and push straight to `master` — no PR needed.
+- **Pull requests only** when Claude works agentically without Lukas' approval (background, parallel or scheduled sessions, changes he hasn't seen locally) or for **critical changes** (build tooling, dependency upgrades, anything affecting URLs, SEO, `docs/CNAME`, the `docs/` deploy structure, analytics or third-party scripts). Then: own branch and PR, merge only after Lukas' feedback.
+- **Worktrees**: background or parallel sessions work in their own git worktree on their own branch and always end in a PR — never push to `master` from a worktree. Use one too when a separate task comes in while uncommitted work is open in the main checkout.
+- The imprint is never covered by the small-update approval — change it only on Lukas' explicit request.
+- At the end of every round, state clearly: **"local, not pushed"**, **"PR open"** or **"live on master"**.
+- When in doubt, ask whether a change needs a PR.
 
 ## Commands
 
