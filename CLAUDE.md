@@ -26,7 +26,7 @@ One developer (Lukas), working mainly with Claude Code. Every push to `master` g
 
 ## Commands
 
-- `npm install` — Node ≥ 20 (lockfile is committed)
+- `npm install` — Node ≥ 24 (lockfile is committed; `glob` under `stylus` is pinned to a patched version via `overrides` in package.json, since stylus itself is no longer released)
 - `npm run dev` — builds everything, serves `docs/` at http://localhost:3000 with live reload (CSS is injected, Pug changes reload the page; build errors are printed, the server keeps running)
 - `npm run build` — one-off build of `src/` → `docs/`
 

@@ -20,6 +20,7 @@ await run('build', build, () => {});
 bs.init({
   server: 'docs',
   port,
+  listen: 'localhost',
   open: false,
   ui: false,
   notify: false,
