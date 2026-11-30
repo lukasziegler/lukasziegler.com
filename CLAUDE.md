@@ -59,7 +59,7 @@ Pages: `/` (about/journey, EN), `/handpan/` (workshops, DE — updated often wit
 
 ## Known issues (not yet fixed)
 
-- Third-party requests: Google Fonts, Adobe Typekit, Google Analytics (Universal Analytics `UA-…` was shut down in 2023, so it no longer collects anything). Relevant for GDPR and for cleanup.
+- Third-party requests: Google Fonts (sends visitor IPs to Google). Relevant for GDPR — candidate for self-hosting. Google Analytics and Adobe Typekit have been removed; the site has no analytics.
 - jQuery 2.1.4 and Modernizr are only used for smooth scrolling — candidates for removal.
 
 ## Related branches
