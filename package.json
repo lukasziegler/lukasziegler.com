@@ -12,7 +12,7 @@
   "license": "ISC",
   "homepage": "https://lukasziegler.com",
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -24,5 +24,10 @@
     "pug": "3.0.4",
     "rupture": "0.7.1",
     "stylus": "0.64.0"
+  },
+  "overrides": {
+    "stylus": {
+      "glob": "^14.0.7"
+    }
   }
 }
