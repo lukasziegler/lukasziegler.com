@@ -9,6 +9,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const srcDir = join(root, 'src');
 const outDir = join(root, 'docs');
 const stylesEntry = join(srcDir, 'styles', 'styles.styl');
+const siteUrl = 'https://lukasziegler.com';
 
 // Folders under src/ that hold partials or styles, never standalone pages.
 const nonPageDirs = new Set(['templates', 'styles']);
@@ -42,6 +43,28 @@ export async function buildPages() {
   return Promise.all(pages.map(buildPage));
 }
 
+// Public URL of a page source: src/index.pug → /, src/handpan/index.pug → /handpan/, src/imprint.pug → /imprint.html
+function pageUrl(file) {
+  const rel = relative(srcDir, file).split('\\').join('/');
+  const path = rel.endsWith('index.pug') ? rel.slice(0, -'index.pug'.length) : rel.replace(/\.pug$/, '.html');
+  return `${siteUrl}/${path}`;
+}
+
+export async function buildSitemap() {
+  const urls = (await findPages()).map(pageUrl).sort();
+  const xml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...urls.map((u) => `  <url><loc>${u}</loc></url>`),
+    '</urlset>',
+    '',
+  ].join('\n');
+  const robots = `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`;
+  await writeFile(join(outDir, 'sitemap.xml'), xml);
+  await writeFile(join(outDir, 'robots.txt'), robots);
+  return ['docs/sitemap.xml', 'docs/robots.txt'];
+}
+
 export async function buildStyles() {
   const source = await readFile(stylesEntry, 'utf8');
   const style = stylus(source)
@@ -62,8 +85,8 @@ export async function buildStyles() {
 }
 
 export async function build() {
-  const [styles, pages] = await Promise.all([buildStyles(), buildPages()]);
-  return [...styles, ...pages];
+  const [styles, pages, seo] = await Promise.all([buildStyles(), buildPages(), buildSitemap()]);
+  return [...styles, ...pages, ...seo];
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
