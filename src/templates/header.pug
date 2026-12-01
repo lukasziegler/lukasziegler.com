@@ -1,7 +1,35 @@
+//- Per-page SEO variables (set with `- var …` before including this file):
+//-   pageTitle        <title> and og:title (falls back to the site title)
+//-   pageDescription  meta description and og:description
+//-   pagePath         path of the page, e.g. '/handpan/' — enables canonical, Open Graph and Twitter tags
+//-   pageLocale       og:locale, e.g. 'de_AT' (default 'en_US')
+//-   pageImage        root-relative social preview image, e.g. '/img/…jpg'
+//-   pageJsonLd       object rendered as JSON-LD structured data
+- var siteUrl = 'https://lukasziegler.com'
+- var fullTitle = pageTitle ? pageTitle : 'Lukas Ziegler – web design & sound meditation'
 head
   meta(charset='utf-8')
   meta(name='viewport', content='width=device-width, initial-scale=1.0')
-  title #{pageTitle ? pageTitle : 'Lukas Ziegler – web design & sound meditation'}
+  title= fullTitle
+  if pageDescription
+    meta(name='description', content=pageDescription)
+  if pagePath
+    link(rel='canonical', href=siteUrl + pagePath)
+    meta(property='og:site_name', content='lukasziegler.com')
+    meta(property='og:type', content='website')
+    meta(property='og:title', content=fullTitle)
+    if pageDescription
+      meta(property='og:description', content=pageDescription)
+    meta(property='og:url', content=siteUrl + pagePath)
+    meta(property='og:locale', content=pageLocale || 'en_US')
+    if pageImage
+      meta(property='og:image', content=siteUrl + pageImage)
+      meta(name='twitter:card', content='summary_large_image')
+    else
+      meta(name='twitter:card', content='summary')
+    meta(name='twitter:site', content='@ZieglerLukas')
+  if pageJsonLd
+    script(type='application/ld+json')!= JSON.stringify(pageJsonLd).replace(/</g, '\\u003c')
   link(rel='stylesheet', href='/css/foundation.css')
   link(rel='stylesheet', href='/styles.css')
   link(rel='apple-touch-icon', sizes='180x180', href='/favicon/apple-touch-icon.png?v=PYEREPLyrE')

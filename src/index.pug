@@ -1,5 +1,10 @@
 doctype html
 html(lang='en')
+  - var pageTitle = 'Lukas Ziegler – Product Designer, Handpan & Sound Meditation'
+  - var pageDescription = 'Product Designer at ClimatePartner with roots in Computer Science and Media Informatics — also offering retreats, sound meditations and handpan workshops.'
+  - var pagePath = '/'
+  - var pageImage = '/img/header-tofino@desktop.jpg'
+  - var pageJsonLd = { '@context': 'https://schema.org', '@type': 'Person', '@id': 'https://lukasziegler.com/#person', name: 'Lukas Ziegler', url: 'https://lukasziegler.com/', jobTitle: 'Product Designer', worksFor: { '@type': 'Organization', name: 'ClimatePartner', url: 'https://www.climatepartner.com/' }, sameAs: ['https://instagram.com/lukasziegler', 'https://www.facebook.com/lukaszieglercom', 'https://twitter.com/ZieglerLukas', 'https://www.linkedin.com/in/lukasziegler', 'https://github.com/lukasziegler/'] }
   include templates/header.pug
   body
     header.header
