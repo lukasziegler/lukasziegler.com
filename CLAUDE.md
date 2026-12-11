@@ -39,7 +39,7 @@ Build code lives in `scripts/build.mjs` (pug, stylus + rupture, html-minifier-te
 - `src/styles/styles.styl` — Stylus entry, `@require`s the module files; breakpoints via rupture (`mobile` < 640px, `tablet` < 1024px, `desktop`)
 - `docs/` — **deploy root**. Mix of generated and hand-maintained files:
   - generated (never edit by hand): `docs/*.html`, `docs/**/index.html`, `docs/styles.css`, `docs/styles.css.map`
-  - hand-maintained (edit directly): `docs/css/foundation.css`, `docs/js/`, `docs/img/`, `docs/favicon/`, `docs/talks/`, `docs/CNAME`
+  - hand-maintained (edit directly): `docs/css/foundation.css`, `docs/js/`, `docs/img/`, `docs/favicon/`, `docs/talks/`, `docs/CNAME`, `docs/gutschein/` (redirect to the Ticket Tailor voucher store; kept out of `src/` so it stays out of the sitemap)
 
 Pages: `/` (about/journey, EN), `/handpan/` (workshops, DE — updated often with dates/locations), `/imprint.html` (Impressum).
 
