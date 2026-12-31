@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "browser-sync": "3.0.4",
-    "html-minifier-terser": "7.2.0",
+    "html-minifier-terser": "8.0.0",
     "pug": "3.0.4",
     "rupture": "0.7.1",
     "stylus": "0.64.0"
